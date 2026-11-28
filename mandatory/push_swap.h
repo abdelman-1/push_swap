@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 23:29:30 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/26 13:10:29 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/11/28 22:40:58 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,7 @@ void	do_push(t_stack *src, t_stack *dst);
 void	do_swap(t_stack *stack);
 void	do_rotate(t_stack *stack);
 void	do_reverse_rotate(t_stack *stack);
+void	print_bench(t_ps *ps);
 void	pa(t_ps *ps);
 void	pb(t_ps *ps);
 void	sa(t_ps *ps);
