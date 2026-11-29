@@ -1,21 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putendl_fd.c                                    :+:      :+:    :+:   */
+/*   is_sorted.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/16 17:48:26 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/26 12:50:56 by lilyass          ###   ########.fr       */
+/*   Created: 2026/11/29 15:35:50 by lilyass           #+#    #+#             */
+/*   Updated: 2026/11/29 17:31:22 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "push_swap.h"
 
-void	ft_putendl_fd(char *s, int fd)
+int	is_sorted(t_stack *a)
 {
-	if (!s)
-		return ;
-	ft_putstr_fd(s, fd);
-	ft_putchar_fd('\n', fd);
+	t_node	*node;
+
+	node = a->top;
+	while (node && node->next)
+	{
+		if (node->index > node->next->index)
+			return (0);
+		node = node->next;
+	}
+	return (1);
 }

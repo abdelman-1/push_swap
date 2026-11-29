@@ -8,10 +8,11 @@ LIBFT = ./libft/libft.a
 
 SRCS = $(SRC_DIR)/push_swap.c \
 		$(SRC_DIR)/parse_flag.c $(SRC_DIR)/parse_args.c $(SRC_DIR)/parse_int.c \
-		$(SRC_DIR)/append_node.c $(SRC_DIR)/assign_indices.c \
+		$(SRC_DIR)/append_node.c $(SRC_DIR)/assign_indices.c $(SRC_DIR)/is_sorted.c \
 		$(SRC_DIR)/free_stack.c $(SRC_DIR)/has_duplicate.c \
 		$(SRC_DIR)/op_push.c $(SRC_DIR)/op_swap.c $(SRC_DIR)/op_rotate.c $(SRC_DIR)/op_rev_rotate.c \
 		$(SRC_DIR)/disorder.c $(SRC_DIR)/bench.c\
+		$(SRC_DIR)/sort_simple.c \
 
 OBJS = $(SRCS:.c=.o)
 
