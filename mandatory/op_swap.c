@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 22:57:33 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/26 12:58:17 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/11/30 23:12:43 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	sa(t_ps *ps)
 	do_swap(&ps->a);
 	ps->bench.sa++;
 	ps->bench.total++;
-	write(1, "sa\n", 3);
+	ft_putstr_fd("sa\n", 1);
 }
 
 void	sb(t_ps *ps)
@@ -49,7 +49,7 @@ void	sb(t_ps *ps)
 	do_swap(&ps->b);
 	ps->bench.sb++;
 	ps->bench.total++;
-	write(1, "sb\n", 3);
+	ft_putstr_fd("sb\n", 1);
 }
 
 void	ss(t_ps *ps)
@@ -60,5 +60,5 @@ void	ss(t_ps *ps)
 	do_swap(&ps->b);
 	ps->bench.ss++;
 	ps->bench.total++;
-	write(1, "ss\n", 3);
+	ft_putstr_fd("ss\n", 1);
 }

@@ -12,7 +12,7 @@ SRCS = $(SRC_DIR)/push_swap.c \
 		$(SRC_DIR)/free_stack.c $(SRC_DIR)/has_duplicate.c \
 		$(SRC_DIR)/op_push.c $(SRC_DIR)/op_swap.c $(SRC_DIR)/op_rotate.c $(SRC_DIR)/op_rev_rotate.c \
 		$(SRC_DIR)/disorder.c $(SRC_DIR)/bench.c\
-		$(SRC_DIR)/sort_simple.c \
+		$(SRC_DIR)/sort_simple.c $(SRC_DIR)/sort_medium.c\
 
 OBJS = $(SRCS:.c=.o)
 
