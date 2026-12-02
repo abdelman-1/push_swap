@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 23:29:30 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/30 23:14:35 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/02 19:07:12 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ int		is_sorted(t_stack *a);
 void	sort_3(t_ps *ps);
 void	sort_simple(t_ps *ps);
 void	sort_medium(t_ps *ps);
+void	sort_complex(t_ps *ps);
 void	assign_indices(t_stack *a);
 void	free_stack(t_stack *stack);
 void	do_push(t_stack *src, t_stack *dst);
