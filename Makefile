@@ -14,6 +14,8 @@ SRCS = $(SRC_DIR)/push_swap.c \
 		$(SRC_DIR)/disorder.c $(SRC_DIR)/bench.c\
 		$(SRC_DIR)/sort_simple.c $(SRC_DIR)/sort_medium.c $(SRC_DIR)/sort_complex.c \
 
+BSRCS = $(BNS_DIR)/cheker.c
+
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
