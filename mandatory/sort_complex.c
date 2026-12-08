@@ -3,63 +3,51 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 20:06:38 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/02 19:05:37 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/08 13:29:42 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	get_biggest(t_ps *ps, long div)
+static void	convertes(t_ps *ps, int n)
 {
-	t_node	*node;
-	int		big_num;
+	int	i;
+	int	j;
 
-	node = ps->a.top;
-	big_num = 0;
-	while (node)
+	i = 0;
+	while (i < n)
 	{
-		if ((node->index / div) % 10 > big_num)
-			big_num = (node->index / div) % 10;
-		node = node->next;
-	}
-	return (big_num);
-}
-
-static void	push_digit(t_ps *ps, long div, int digit)
-{
-	int	size;
-
-	size = ps->a.size;
-	while (size-- > 0)
-	{
-		if (((ps->a.top->index / div) % 10) == digit)
-			pb(ps);
-		else
-			ra(ps);
+		j = 0;
+		while (j < ps->a.size)
+		{
+			if (is_sorted(&ps->a))
+				return ;
+			if ((ps->a.top->index >> i & 1) == 0)
+				pb(ps);
+			else
+				ra(ps);
+			j++;
+		}
+		while (ps->b.size)
+			pa(ps);
+		i++;
 	}
 }
 
 void	sort_complex(t_ps *ps)
 {
-	long	div;
-	int		digit;
-	int		max_num;
+	int	i;
+	int	n;
 
-	div = 1;
-	while (div <= ps->a.size - 1)
+	i = 0;
+	n = ps->a.size - 1;
+	while (n)
 	{
-		digit = 0;
-		max_num = get_biggest(ps, div);
-		while (digit < max_num)
-		{
-			push_digit(ps, div, digit);
-			digit++;
-		}
-		while (ps->b.size > 0)
-			pa(ps);
-		div *= 10;
+		n = n >> 1;
+		i++;
 	}
+	convertes(ps, i);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:32:25 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/02 19:09:50 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/08 13:25:01 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static void	push_chunks_to_b(t_ps *ps)
 	int	i;
 
 	i = 1;
-	range = ft_sqrt(ps->a.size) + 2;
+	range = ft_sqrt(ps->a.size);
 	while (ps->a.size > 0)
 	{
 		steps = range;

@@ -1,18 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isdigit.c                                       :+:      :+:    :+:   */
+/*   ft_sqrt.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.42.fr>            +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/16 17:46:29 by lilyass           #+#    #+#             */
-/*   Updated: 2026/10/16 18:12:05 by lilyass          ###   ########.fr       */
+/*   Created: 2026/12/05 12:42:09 by abdelman          #+#    #+#             */
+/*   Updated: 2026/12/08 13:29:58 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isdigit(int c)
+#include "push_swap.h"
+
+int	ft_sqrt(int n)
 {
-	if (c >= '0' && c <= '9')
-		return (1);
-	return (0);
+	long	m;
+	long	r;
+
+	m = n;
+	if (n <= 0)
+		return (0);
+	r = 1;
+	while (r * r <= m)
+		r++;
+	return ((int)(r - 1));
 }
