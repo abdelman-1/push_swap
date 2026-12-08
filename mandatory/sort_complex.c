@@ -6,7 +6,7 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 20:06:38 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/08 13:29:42 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:35:50 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,15 @@ static void	convertes(t_ps *ps, int n)
 {
 	int	i;
 	int	j;
+	int	size;
 
 	i = 0;
 	while (i < n)
 	{
 		j = 0;
-		while (j < ps->a.size)
+		size = ps->a.size;
+		while (j < size)
 		{
-			if (is_sorted(&ps->a))
-				return ;
 			if ((ps->a.top->index >> i & 1) == 0)
 				pb(ps);
 			else
@@ -33,6 +33,7 @@ static void	convertes(t_ps *ps, int n)
 		}
 		while (ps->b.size)
 			pa(ps);
+		
 		i++;
 	}
 }
