@@ -6,7 +6,7 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 20:06:38 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/08 14:35:50 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:39:10 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@ static void	convertes(t_ps *ps, int n)
 		}
 		while (ps->b.size)
 			pa(ps);
-		
 		i++;
 	}
 }
