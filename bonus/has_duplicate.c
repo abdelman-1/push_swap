@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   has_duplicate.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 23:54:09 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/26 12:58:04 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/10 19:31:20 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "checker.h"
 
 int	has_duplicate(t_stack *a, int val)
 {

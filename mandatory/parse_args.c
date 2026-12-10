@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:06:26 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/26 12:58:22 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/10 21:53:58 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,5 @@ int	parse_args(int argc, char **argv, t_stack *a, t_config *cfg)
 			return (0);
 		i++;
 	}
-	if (cfg->strategy == STRAT_NONE)
-		cfg->strategy = STRAT_ADAPTIVE;
 	return (1);
 }

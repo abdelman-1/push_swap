@@ -6,11 +6,11 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 17:45:08 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/08 13:25:58 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/10 19:31:39 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "checker.h"
 
 int	parse_int(const char *str, int *out)
 {
