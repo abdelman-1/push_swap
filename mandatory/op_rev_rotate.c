@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_rev_rotate.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 22:50:25 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/30 23:13:03 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/12 13:53:05 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,17 @@
 
 void	do_reverse_rotate(t_stack *stack)
 {
+	t_node	*node;
+
 	if (stack->size < 2)
 		return ;
-	stack->top->prev = stack->bottom;
-	stack->bottom->prev->next = NULL;
-	stack->bottom = stack->bottom->prev;
-	stack->top->prev->next = stack->top;
-	stack->top = stack->top->prev;
-	stack->top->prev = NULL;
+	node = stack->bottom;
+	stack->bottom = node->prev;
+	stack->bottom->next = NULL;
+	node->prev = NULL;
+	node->next = stack->top;
+	stack->top->prev = node;
+	stack->top = node;
 }
 
 void	rra(t_ps *ps)

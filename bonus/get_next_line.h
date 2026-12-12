@@ -6,7 +6,7 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:05:27 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/10 22:20:02 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:53:50 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <stdlib.h>
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 100 
+#  define BUFFER_SIZE 42 
 # endif
 
 size_t	ft_strlen(const char *s);

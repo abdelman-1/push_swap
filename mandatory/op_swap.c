@@ -6,30 +6,30 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 22:57:33 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/10 20:45:36 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:46:20 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	do_swap(t_stack *stack)
+void	do_swap(t_stack *s)
 {
-	t_node	*first;
-	t_node	*second;
+	t_node	*node1;
+	t_node	*node2;
 
-	if (stack->size < 2)
+	if (s->size < 2)
 		return ;
-	first = stack->top;
-	second = stack->top->next;
-	if (stack->size == 2)
-		stack->bottom = first;
+	node1 = s->top;
+	node2 = node1->next;
+	node1->prev = node2;
+	node1->next = node2->next;
+	if (node2->next)
+		node2->next->prev = node1;
 	else
-		second->next->prev = first;
-	first->next = second->next;
-	second->next = first;
-	second->prev = NULL;
-	first->prev = second;
-	stack->top = second;
+		s->bottom = node1;
+	node2->prev = NULL;
+	node2->next = node1;
+	s->top = node2;
 }
 
 void	sa(t_ps *ps)

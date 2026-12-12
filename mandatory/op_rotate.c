@@ -3,25 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   op_rotate.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 22:15:59 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/30 23:12:52 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/11 15:45:07 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	do_rotate(t_stack *stack)
+void	do_rotate(t_stack *s)
 {
-	if (stack->size < 2)
+	t_node	*node;
+
+	if (s->size < 2)
 		return ;
-	stack->bottom->next = stack->top;
-	stack->top->next->prev = NULL;
-	stack->top = stack->top->next;
-	stack->bottom->next->prev = stack->bottom;
-	stack->bottom = stack->bottom->next;
-	stack->bottom->next = NULL;
+	node = s->top;
+	s->top = node->next;
+	s->top->prev = NULL;
+	s->bottom->next = node;
+	node->prev = s->bottom;
+	node->next = NULL;
+	s->bottom = node;
 }
 
 void	ra(t_ps *ps)
