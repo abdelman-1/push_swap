@@ -6,7 +6,7 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:15:29 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/12 14:00:07 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:51:16 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,8 +91,6 @@ void		rra(t_ps *ps);
 void		ra(t_ps *ps);
 void		rb(t_ps *ps);
 void		rr(t_ps *ps);
-void		do_reverse_rotate(t_stack *stack);
-void		do_reverse_rotate(t_stack *stack);
 int			is_sorted(t_stack *a);
 void		free_stack(t_stack *stack);
 void		free_rules(t_rules *rule);
@@ -103,7 +101,6 @@ int			parse_flag(const char *arg, t_config *cfg);
 int			append_node(t_stack *a, int val);
 int			has_duplicate(t_stack *a, int val);
 int			parse_args(int argc, char **argv, t_stack *a, t_config *cfg);
-int			append_node(t_stack *a, int val);
 t_rules		*get_rules(t_ps *ps);
 
 #endif

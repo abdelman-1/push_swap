@@ -6,13 +6,13 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 22:50:25 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/12 14:12:41 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:50:04 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-void	do_reverse_rotate(t_stack *stack)
+static void	do_reverse_rotate(t_stack *stack)
 {
 	t_node	*node;
 

@@ -6,13 +6,13 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:45:59 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/12 14:12:50 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:49:36 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-void	do_push(t_stack *src, t_stack *dst)
+static void	do_push(t_stack *src, t_stack *dst)
 {
 	t_node	*node;
 

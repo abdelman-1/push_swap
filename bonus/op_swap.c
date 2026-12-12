@@ -6,13 +6,13 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 22:57:33 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/12 14:12:27 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:50:12 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-void	do_swap(t_stack *s)
+static void	do_swap(t_stack *s)
 {
 	t_node	*node1;
 	t_node	*node2;
