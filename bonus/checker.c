@@ -6,7 +6,7 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:29:00 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/11 12:08:05 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/13 15:56:43 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	main(int argc, char *argv[])
 	if (argc < 2)
 		return (1);
 	ft_bzero(&ps, sizeof(t_ps));
-	if (!parse_args(argc, argv, &ps.a, &ps.cfg)
+	if (!parse_args(argc, argv, &ps.a)
 		|| !(head = get_rules(&ps)))
 	{
 		free_stack(&ps.a);

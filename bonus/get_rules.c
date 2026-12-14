@@ -6,7 +6,7 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 21:28:09 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/11 12:09:44 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/13 15:21:42 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,12 +59,14 @@ static t_rules	*fill_data(void)
 {
 	char	*rule;
 	t_rules	*top;
+	int		error;
 
 	top = NULL;
+	error = 1;
 	rule = get_next_line(0);
 	while (rule)
 	{
-		if (!add_to_node(rule, &top))
+		if (!add_to_node(rule, &top) || !error)
 		{
 			free(rule);
 			return (NULL);

@@ -6,7 +6,7 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:06:26 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/12 13:56:31 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/13 15:56:10 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,19 +48,14 @@ static int	add_tokens(char **tokens, t_stack *a)
 	return (1);
 }
 
-int	parse_args(int argc, char **argv, t_stack *a, t_config *cfg)
+int	parse_args(int argc, char **argv, t_stack *a)
 {
 	size_t	i;
 
 	i = 1;
 	while (i < (size_t)argc)
 	{
-		if (argv[i][0] == '-' && argv[i][1] == '-')
-		{
-			if (!parse_flag(argv[i], cfg))
-				return (0);
-		}
-		else if (!add_tokens(ft_split(argv[i], ' '), a))
+		if (!add_tokens(ft_split(argv[i], ' '), a))
 			return (0);
 		i++;
 	}

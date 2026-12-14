@@ -6,7 +6,7 @@
 /*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:15:29 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/12 14:51:16 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/13 15:56:25 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ int			parse_int(const char *str, int *out);
 int			parse_flag(const char *arg, t_config *cfg);
 int			append_node(t_stack *a, int val);
 int			has_duplicate(t_stack *a, int val);
-int			parse_args(int argc, char **argv, t_stack *a, t_config *cfg);
+int			parse_args(int argc, char **argv, t_stack *a);
 t_rules		*get_rules(t_ps *ps);
 
 #endif
