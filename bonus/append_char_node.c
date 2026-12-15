@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 11:21:38 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/15 14:58:50 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 16:45:41 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	append_char_node(t_ops *ops, char *op)
 		return (0);
 	new_node->data = op;
 	new_node->next = NULL;
-	if (!ops)
+	if (!ops->top)
 	{
 		ops->top = new_node;
 		new_node->prev = NULL;

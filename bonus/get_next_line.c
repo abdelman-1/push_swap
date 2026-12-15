@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:12:31 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 14:43:46 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 16:29:17 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ static int	read_fd(char **ptr, int fd, char **tmp, int *error)
 	int		n_readed;
 
 	new = malloc((size_t)BUFFER_SIZE + 1);
-	if (check_error(new, error) == 0)
+	if (!check_error(new, error))
 		return (0);
 	n_readed = 1;
 	while (n_readed > 0)
@@ -65,7 +65,7 @@ static int	read_fd(char **ptr, int fd, char **tmp, int *error)
 	free(new);
 	if (n_readed < 0 || !*ptr)
 		ft_free(ptr);
-	return (n_readed > 0 && *ptr != NULL);
+	return (n_readed >= 0 && *ptr != NULL);
 }
 
 static int	update_content(char **ptr, int i, int *error)
