@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:11:30 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/26 12:57:57 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 10:30:21 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ double	compute_disorder(t_stack *a)
 	double	mistakes;
 	double	total_pairs;
 	t_node	*node;
-	t_node	*swap;
+	t_node	*tmp;
 
 	if (a->size < 2)
 		return (0.0);
@@ -26,13 +26,13 @@ double	compute_disorder(t_stack *a)
 	node = a->top;
 	while (node)
 	{
-		swap = node->next;
-		while (swap)
+		tmp = node->next;
+		while (tmp)
 		{
 			total_pairs += 1;
-			if (node->value > swap->value)
+			if (node->value > tmp->value)
 				mistakes += 1;
-			swap = swap->next;
+			tmp = tmp->next;
 		}
 		node = node->next;
 	}

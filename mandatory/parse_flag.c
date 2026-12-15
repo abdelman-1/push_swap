@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 12:54:30 by lilyass           #+#    #+#             */
-/*   Updated: 2026/11/26 12:58:25 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 10:14:43 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,14 +26,14 @@ int	parse_flag(const char *arg, t_config *cfg)
 	}
 	if (cfg->strategy != STRAT_NONE)
 		return (0);
+	else if (!ft_strncmp(arg, "--simple", len))
+		cfg->strategy = STRAT_SIMPLE;
 	else if (!ft_strncmp(arg, "--medium", len))
 		cfg->strategy = STRAT_MEDIUM;
 	else if (!ft_strncmp(arg, "--complex", len))
 		cfg->strategy = STRAT_COMPLEX;
 	else if (!ft_strncmp(arg, "--adaptive", len))
 		cfg->strategy = STRAT_ADAPTIVE;
-	else if (!ft_strncmp(arg, "--simple", len))
-		cfg->strategy = STRAT_SIMPLE;
 	else
 		return (0);
 	return (1);

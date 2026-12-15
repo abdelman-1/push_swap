@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:51:19 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/13 17:20:24 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/15 10:07:14 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,43 +55,20 @@ static void	bring_min_to_top(t_ps *ps)
 	}
 }
 
-void	sort_3(t_ps *ps)
-{
-	int	top;
-	int	mid;
-	int	bot;
-
-	top = ps->a.top->index;
-	mid = ps->a.top->next->index;
-	bot = ps->a.bottom->index;
-	if (top > mid && top > bot)
-		ra(ps);
-	else if (mid > top && mid > bot)
-		rra(ps);
-	top = ps->a.top->index;
-	mid = ps->a.top->next->index;
-	if (top > mid)
-		sa(ps);
-}
-
 void	sort_simple(t_ps *ps)
 {
-	if (is_sorted(&ps->a))
-		return ;
 	if (ps->a.size == 2)
 	{
 		sa(ps);
 		return ;
 	}
-	while (ps->a.size > 3)
+	while (ps->a.size > 0)
 	{
 		bring_min_to_top(ps);
 		if (is_sorted(&ps->a))
 			break ;
 		pb(ps);
 	}
-	if (!is_sorted(&ps->a))
-		sort_3(ps);
 	while (ps->b.size > 0)
 		pa(ps);
 }
