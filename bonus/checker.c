@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:29:00 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 14:40:12 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 15:45:22 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ int	run_ops(t_ps *ps)
 {
 	t_rules		*tmp;
 	char		*op;
-	
 
 	tmp = ps->ops.top;
 	while (tmp)
@@ -35,7 +34,7 @@ int	main(int argc, char *argv[])
 	if (argc < 2)
 		return (1);
 	ft_bzero(&ps, sizeof(t_ps));
-	if (!parse_args(argc, argv, &ps.a) || !get_ops(&ps)
+	if (!parse_args(argc, argv, &ps.a) || !get_ops(&ps.ops)
 			|| !run_ops(&ps))
 	{
 		free_stack(&ps.a);

@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_rules.c                                        :+:      :+:    :+:   */
+/*   get_ops.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 21:28:09 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 14:41:28 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 15:28:13 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-int	get_ops(t_ps *ps)
+int	get_ops(t_ops *ops)
 {
 	char	*line;
 	int		error;
@@ -23,7 +23,7 @@ int	get_ops(t_ps *ps)
 	{
 		if (error == 1)
 			return (0);
-		if (!append_char_node(&ps->ops ,line))
+		if (!append_char_node(ops ,line))
 			return (0);
 		line = get_next_line(0, &error);
 	}

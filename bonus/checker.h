@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:15:29 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 14:59:02 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 15:28:48 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,6 @@ int			append_int_node(t_stack *a, int val);
 int			append_char_node(t_ops *ops, char *op);
 int			has_duplicate(t_stack *a, int val);
 int			parse_args(int argc, char **argv, t_stack *a);
-int			get_ops(t_ps *ps);
+int			get_ops(t_ops *ops);
 
 #endif
