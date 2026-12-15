@@ -6,14 +6,12 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:15:29 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 16:26:37 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 17:49:22 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CHECKER_H
 # define CHECKER_H
-
-#include <stdio.h>
 
 # include <unistd.h>
 # include <stdlib.h>

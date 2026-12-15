@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:12:31 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 16:29:17 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 17:51:39 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ static char	*get_line(char *ptr, int *ii, int *error)
 		*error = 1;
 		return (NULL);
 	}
-		
 	ft_strlcpy(s, ptr, i + 1);
 	return (s);
 }
@@ -95,7 +94,7 @@ char	*get_next_line(int fd, int *error)
 		return (ft_free(&ptr));
 	line = get_line(ptr, &i, error);
 	if (!line)
-		return (ft_free(&ptr));	
+		return (ft_free(&ptr));
 	if (!update_content(&ptr, i, error))
 	{
 		free(line);

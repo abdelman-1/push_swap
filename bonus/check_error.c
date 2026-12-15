@@ -1,11 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_error.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 10:47:37 by lilyass           #+#    #+#             */
+/*   Updated: 2026/12/15 17:51:02 by lilyass          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
-int check_error(char *s, int *error)
+int	check_error(char *s, int *error)
 {
-    if (!s)
-    {
-        *error = 1;
-        return (0);
-    }
-    return (1);
+	if (!s)
+	{
+		*error = 1;
+		return (0);
+	}
+	return (1);
 }
