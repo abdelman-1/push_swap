@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_rev_rotate.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 22:50:25 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/12 14:50:04 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:25:27 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,6 @@ void	rra(t_ps *ps)
 	if (ps->a.size < 2)
 		return ;
 	do_reverse_rotate(&ps->a);
-	ps->bench.rra++;
-	ps->bench.total++;
 }
 
 void	rrb(t_ps *ps)
@@ -41,8 +39,6 @@ void	rrb(t_ps *ps)
 	if (ps->b.size < 2)
 		return ;
 	do_reverse_rotate(&ps->b);
-	ps->bench.rrb++;
-	ps->bench.total++;
 }
 
 void	rrr(t_ps *ps)
@@ -51,6 +47,4 @@ void	rrr(t_ps *ps)
 		return ;
 	do_reverse_rotate(&ps->a);
 	do_reverse_rotate(&ps->b);
-	ps->bench.rrr++;
-	ps->bench.total++;
 }

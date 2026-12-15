@@ -3,23 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:12:31 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/13 15:21:36 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:29:45 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*ft_free(char **s)
+static char	*ft_free(char **s)
 {
 	free(*s);
 	*s = NULL;
 	return (NULL);
 }
 
-char	*get_line(char *ptr, int *ii)
+static char	*get_line(char *ptr, int *ii, int *error)
 {
 	int		i;
 	char	*s;
@@ -32,18 +32,22 @@ char	*get_line(char *ptr, int *ii)
 	*ii = i;
 	s = malloc(i + 1);
 	if (!s)
+	{
+		*error = 1;
 		return (NULL);
+	}
+		
 	ft_strlcpy(s, ptr, i + 1);
 	return (s);
 }
 
-int	read_fd(char **ptr, int fd, char **tmp)
+static int	read_fd(char **ptr, int fd, char **tmp, int *error)
 {
 	char	*new;
 	int		n_readed;
 
 	new = malloc((size_t)BUFFER_SIZE + 1);
-	if (!new)
+	if (check_error(new, error) == 0)
 		return (0);
 	n_readed = 1;
 	while (n_readed > 0)
@@ -52,7 +56,7 @@ int	read_fd(char **ptr, int fd, char **tmp)
 		if (n_readed < 0)
 			break ;
 		new[n_readed] = '\0';
-		*tmp = ft_strjoin(*ptr, new);
+		*tmp = ft_strjoin(*ptr, new, error);
 		free(*ptr);
 		*ptr = *tmp;
 		if (ft_strchr(*ptr, '\n') == 0 || !*ptr)
@@ -61,14 +65,14 @@ int	read_fd(char **ptr, int fd, char **tmp)
 	free(new);
 	if (n_readed < 0 || !*ptr)
 		ft_free(ptr);
-	return (n_readed >= 0 && *ptr != NULL);
+	return (n_readed > 0 && *ptr != NULL);
 }
 
-int	update_content(char **ptr, int i)
+static int	update_content(char **ptr, int i, int *error)
 {
 	char	*tmp;
 
-	tmp = ft_strdup(*ptr + i);
+	tmp = ft_strdupp(*ptr + i, error);
 	if (!tmp)
 		return (0);
 	free(*ptr);
@@ -76,7 +80,7 @@ int	update_content(char **ptr, int i)
 	return (1);
 }
 
-char	*get_next_line(int fd)
+char	*get_next_line(int fd, int *error)
 {
 	static char	*ptr;
 	char		*line;
@@ -85,14 +89,14 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	if (!read_fd(&ptr, fd, &tmp))
+	if (!read_fd(&ptr, fd, &tmp, error))
 		return (ft_free(&ptr));
 	if (!ptr || !*ptr)
 		return (ft_free(&ptr));
-	line = get_line(ptr, &i);
+	line = get_line(ptr, &i, error);
 	if (!line)
-		return (ft_free(&ptr));
-	if (!update_content(&ptr, i))
+		return (ft_free(&ptr));	
+	if (!update_content(&ptr, i, &error))
 	{
 		free(line);
 		return (ft_free(&ptr));

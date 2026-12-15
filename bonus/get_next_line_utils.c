@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:10:47 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/14 11:38:22 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:24:32 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 	return (ft_strlen(src));
 }
 
-char	*ft_strdup(const char *s)
+char	*ft_strdupp(const char *s, int *error)
 {
 	size_t	i;
 	char	*ptr;
@@ -47,7 +47,10 @@ char	*ft_strdup(const char *s)
 		return (NULL);
 	ptr = malloc(ft_strlen(s) + 1);
 	if (!ptr)
+	{
+		*error = 1;
 		return (NULL);
+	}
 	i = 0;
 	while (s[i])
 	{
@@ -58,7 +61,7 @@ char	*ft_strdup(const char *s)
 	return (ptr);
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char const *s1, char const *s2, int *error)
 {
 	size_t	len1;
 	size_t	len2;
@@ -67,14 +70,17 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	if (!s1 && !s2)
 		return (NULL);
 	if (!s1)
-		return (ft_strdup(s2));
+		return (ft_strdup(s2, error));
 	if (!s2)
-		return (ft_strdup(s1));
+		return (ft_strdup(s1, error));
 	len1 = ft_strlen(s1);
 	len2 = ft_strlen(s2);
 	ptr = malloc(len1 + len2 + 1);
 	if (!ptr)
+	{
+		*error  = 1;
 		return (NULL);
+	}
 	ft_strlcpy(ptr, s1, len1 + 1);
 	ft_strlcpy(ptr + len1, s2, len2 + 1);
 	return (ptr);

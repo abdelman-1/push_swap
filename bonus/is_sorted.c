@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   is_sorted.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 15:35:50 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/11 12:00:20 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:26:17 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	is_sorted(t_stack *a)
 	node = a->top;
 	while (node && node->next)
 	{
-		if (node->index > node->next->index)
+		if (node->value > node->next->value)
 			return (0);
 		node = node->next;
 	}

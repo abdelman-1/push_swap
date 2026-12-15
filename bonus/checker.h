@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:15:29 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 10:03:58 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 12:47:47 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,25 +18,9 @@
 # include "../libft/libft.h"
 # include "get_next_line.h"
 
-typedef enum e_strategy
-{
-	STRAT_NONE,
-	STRAT_SIMPLE,
-	STRAT_MEDIUM,
-	STRAT_COMPLEX,
-	STRAT_ADAPTIVE
-}	t_strategy;
-
-typedef struct s_config
-{
-	t_strategy	strategy;
-	int			bench;
-}	t_config;
-
 typedef struct s_node
 {
 	int				value;
-	int				index;
 	struct s_node	*next;
 	struct s_node	*prev;
 }	t_node;
@@ -48,36 +32,25 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
-typedef struct s_bench
+typedef struct s_rules
 {
-	int		sa;
-	int		sb;
-	int		ss;
-	int		pa;
-	int		pb;
-	int		ra;
-	int		rb;
-	int		rr;
-	int		rra;
-	int		rrb;
-	int		rrr;
-	int		total;
-	double	disorder;
-}	t_bench;
+	char			*data;
+	struct s_rules	*next;
+	struct s_rules	*prev;
+}	t_rules;
+
+typedef struct s_ops
+{
+	t_rules	*top;
+	t_rules	*bottom;
+}	t_ops;
 
 typedef struct s_ps
 {
 	t_stack		a;
 	t_stack		b;
-	t_config	cfg;
-	t_bench		bench;
+	t_ops		ops;
 }	t_ps;
-
-typedef struct s_rules
-{
-	char			*data;
-	struct s_rules	*next;
-}	t_rules;
 
 void		pb(t_ps *ps);
 void		pa(t_ps *ps);
@@ -96,10 +69,10 @@ void		free_rules(t_rules *rule);
 void		check_stackes(t_ps *ps);
 int			do_rule(char *s, t_ps *ps);
 int			parse_int(const char *str, int *out);
-int			parse_flag(const char *arg, t_config *cfg);
-int			append_node(t_stack *a, int val);
+int			append_int_node(t_stack *a, int val);
 int			has_duplicate(t_stack *a, int val);
 int			parse_args(int argc, char **argv, t_stack *a);
-t_rules		*get_rules(t_ps *ps);
+int			get_ops(t_ps *ps);
+
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:06:26 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/13 15:56:10 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:23:13 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static int	add_tokens(char **tokens, t_stack *a)
 	while (tokens[j])
 	{
 		if (!parse_int(tokens[j++], &val) || has_duplicate(a, val)
-			|| !append_node(a, val))
+			|| !append_int_node(a, val))
 		{
 			free_tokens(tokens);
 			return (0);

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   append_node.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 11:54:46 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/12 13:57:54 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:20:59 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-int	append_node(t_stack *a, int val)
+int	append_int_node(t_stack *a, int val)
 {
 	t_node	*new_node;
 
@@ -20,7 +20,6 @@ int	append_node(t_stack *a, int val)
 	if (!new_node)
 		return (0);
 	new_node->value = val;
-	new_node->index = 0;
 	new_node->next = NULL;
 	if (!a->size)
 	{
