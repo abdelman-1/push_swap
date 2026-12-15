@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:29:00 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 15:45:22 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 17:12:26 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	run_ops(t_ps *ps)
 	tmp = ps->ops.top;
 	while (tmp)
 	{
-		op = ps->ops.top->data;
+		op = tmp->data;
 		if (!do_rule(op, ps))
 			return (0);
 		tmp = tmp->next;
