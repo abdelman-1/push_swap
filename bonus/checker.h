@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:15:29 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/13 15:56:25 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/15 10:03:58 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,6 @@ typedef struct s_ps
 	t_config	cfg;
 	t_bench		bench;
 }	t_ps;
-
 
 typedef struct s_rules
 {
