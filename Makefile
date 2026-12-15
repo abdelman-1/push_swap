@@ -1,15 +1,15 @@
 
-NAME = push_swap
-BNS_NAME = checker
+NAME= push_swap
+BNS_NAME= checker
 
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS= -Wall -Wextra -Werror
 
-SRC_DIR = mandatory
-BNS_DIR = bonus
+SRC_DIR= mandatory
+BNS_DIR= bonus
 
-LIBFT = ./libft/libft.a
+LIBFT= ./libft/libft.a
 
-SRCS = $(SRC_DIR)/push_swap.c \
+SRCS= $(SRC_DIR)/push_swap.c \
 		$(SRC_DIR)/parse_flag.c $(SRC_DIR)/parse_args.c \
 		$(SRC_DIR)/parse_int.c $(SRC_DIR)/append_node.c \
 		$(SRC_DIR)/assign_indices.c $(SRC_DIR)/is_sorted.c \
@@ -20,19 +20,18 @@ SRCS = $(SRC_DIR)/push_swap.c \
 		$(SRC_DIR)/sort_simple.c $(SRC_DIR)/sort_medium.c \
 		$(SRC_DIR)/sort_complex.c
 
-BNS_SRCS = $(BNS_DIR)/checker.c \
+BNS_SRCS= $(BNS_DIR)/checker.c \
 		$(BNS_DIR)/check_stackes.c $(BNS_DIR)/do_rule.c \
-		$(BNS_DIR)/get_rules.c $(BNS_DIR)/get_next_line.c \
-		$(BNS_DIR)/get_next_line_utils.c \
-		$(BNS_DIR)/free_stack.c $(BNS_DIR)/parse_args.c \
-		$(BNS_DIR)/parse_int.c $(BNS_DIR)/parse_flag.c \
+		$(BNS_DIR)/get_ops.c $(BNS_DIR)/get_next_line.c \
+		$(BNS_DIR)/get_next_line_utils.c $(BNS_DIR)/check_error.c \
+		$(BNS_DIR)/ft_free.c $(BNS_DIR)/parse_args.c $(BNS_DIR)/parse_int.c \
 		$(BNS_DIR)/has_duplicate.c $(BNS_DIR)/op_rev_rotate.c \
 		$(BNS_DIR)/op_swap.c $(BNS_DIR)/is_sorted.c $(BNS_DIR)/op_push.c \
-		$(BNS_DIR)/append_node.c $(BNS_DIR)/op_rotate.c
+		$(BNS_DIR)/append_int_node.c $(BNS_DIR)/append_char_node.c $(BNS_DIR)/op_rotate.c
 
 
-OBJS = $(SRCS:.c=.o)
-BNS_OBJS = $(BNS_SRCS:.c=.o)
+OBJS= $(SRCS:.c=.o)
+BNS_OBJS= $(BNS_SRCS:.c=.o)
 
 all: $(NAME)
 
@@ -61,7 +60,6 @@ fclean: clean
 	rm -f $(NAME) $(BNS_NAME)
 	$(MAKE) -C ./libft fclean
 
-re: fclean
-	$(MAKE) all
+re: fclean all
 
 .PHONY: all bonus clean fclean re
