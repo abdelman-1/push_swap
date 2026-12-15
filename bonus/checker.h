@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:15:29 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 12:47:47 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 14:59:02 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,14 +65,14 @@ void		rb(t_ps *ps);
 void		rr(t_ps *ps);
 int			is_sorted(t_stack *a);
 void		free_stack(t_stack *stack);
-void		free_rules(t_rules *rule);
+void		free_rules(t_ops *ops);
 void		check_stackes(t_ps *ps);
 int			do_rule(char *s, t_ps *ps);
 int			parse_int(const char *str, int *out);
 int			append_int_node(t_stack *a, int val);
+int			append_char_node(t_ops *ops, char *op);
 int			has_duplicate(t_stack *a, int val);
 int			parse_args(int argc, char **argv, t_stack *a);
 int			get_ops(t_ps *ps);
-
 
 #endif

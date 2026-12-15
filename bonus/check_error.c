@@ -1,5 +1,4 @@
-
-#include "checker.h"
+#include "get_next_line.h"
 
 int check_error(char *s, int *error)
 {

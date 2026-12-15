@@ -6,13 +6,13 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 11:21:38 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/15 11:39:59 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 14:58:50 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-int	append_char_node(t_ops *ops, const char *op)
+int	append_char_node(t_ops *ops, char *op)
 {
 	t_rules	*new_node;
 

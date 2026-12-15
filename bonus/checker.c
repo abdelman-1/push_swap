@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:29:00 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 12:47:09 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 14:40:12 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	run_ops(t_ps *ps)
 	while (tmp)
 	{
 		op = ps->ops.top->data;
-		if (!do_rule(op, &ps))
+		if (!do_rule(op, ps))
 			return (0);
 		tmp = tmp->next;
 	}

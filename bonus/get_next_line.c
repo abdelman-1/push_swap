@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:12:31 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 12:29:45 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 14:43:46 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ char	*get_next_line(int fd, int *error)
 	line = get_line(ptr, &i, error);
 	if (!line)
 		return (ft_free(&ptr));	
-	if (!update_content(&ptr, i, &error))
+	if (!update_content(&ptr, i, error))
 	{
 		free(line);
 		return (ft_free(&ptr));

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   free_stack.c                                       :+:      :+:    :+:   */
+/*   ft_free.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 12:20:19 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/11 12:11:59 by abdelman         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:40:59 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,19 @@ void	free_stack(t_stack *stack)
 	stack->size = 0;
 }
 
-void	free_rules(t_rules *rule)
+void	free_rules(t_ops *ops)
 {
+	t_rules	*node;
 	t_rules	*next;
 
-	while (rule)
+	node = ops->top;
+	while (node)
 	{
-		next = rule->next;
-		free(rule->data);
-		free(rule);
-		rule = next;
+		next = node->next;
+		free(node->data);
+		free(node);
+		node = next;
 	}
+	ops->top = NULL;
+	ops->bottom = NULL;
 }

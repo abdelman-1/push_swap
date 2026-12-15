@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:10:47 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 12:24:32 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/15 14:55:46 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,9 +70,9 @@ char	*ft_strjoin(char const *s1, char const *s2, int *error)
 	if (!s1 && !s2)
 		return (NULL);
 	if (!s1)
-		return (ft_strdup(s2, error));
+		return (ft_strdupp(s2, error));
 	if (!s2)
-		return (ft_strdup(s1, error));
+		return (ft_strdupp(s1, error));
 	len1 = ft_strlen(s1);
 	len2 = ft_strlen(s2);
 	ptr = malloc(len1 + len2 + 1);
