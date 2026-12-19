@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 23:29:30 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/19 16:37:16 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/19 18:08:22 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ typedef struct s_ps
 	t_bench		bench;
 }	t_ps;
 
+void	small_sort(t_ps *ps);
 int		parse_int(const char *str, int *out);
 int		parse_flag(const char *arg, t_config *cfg);
 int		parse_args(int argc, char **argv, t_stack *a, t_config *cfg);

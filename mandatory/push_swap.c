@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 22:09:13 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/19 16:33:23 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/19 18:07:43 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,9 @@ static void	run_sort(t_ps *ps)
 {
 	if (ps->a.size <= 1 || is_sorted(&ps->a))
 		return ;
-	if (ps->cfg.strategy == STRAT_SIMPLE || ps->a.size <= 5)
+	if (ps->a.size <= 5)
+		small_sort(ps);
+	else if (ps->cfg.strategy == STRAT_SIMPLE)
 		sort_simple(ps);
 	else if (ps->cfg.strategy == STRAT_MEDIUM)
 		sort_medium(ps);
