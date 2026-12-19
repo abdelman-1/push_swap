@@ -8,6 +8,7 @@ SRC_DIR= mandatory
 BNS_DIR= bonus
 
 LIBFT= ./libft/libft.a
+LIBFT_H= ./libft/libft.h
 
 SRCS= $(SRC_DIR)/push_swap.c \
 		$(SRC_DIR)/parse_flag.c $(SRC_DIR)/parse_args.c \
@@ -43,10 +44,10 @@ $(NAME): $(OBJS) $(LIBFT)
 $(BNS_NAME): $(BNS_OBJS) $(LIBFT)
 	cc $(CFLAGS) $(BNS_OBJS) $(LIBFT) -o $(BNS_NAME)
 
-$(SRC_DIR)/%.o: $(SRC_DIR)/%.c $(SRC_DIR)/push_swap.h
+$(SRC_DIR)/%.o: $(SRC_DIR)/%.c $(SRC_DIR)/push_swap.h $(LIBFT_H)
 	cc $(CFLAGS) -c $< -o $@
 
-$(BNS_DIR)/%.o: $(BNS_DIR)/%.c $(BNS_DIR)/checker.h
+$(BNS_DIR)/%.o: $(BNS_DIR)/%.c $(BNS_DIR)/checker.h $(BNS_DIR)/get_next_line.h $(LIBFT_H)
 	cc $(CFLAGS) -c $< -o $@
 
 $(LIBFT):
