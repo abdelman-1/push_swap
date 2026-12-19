@@ -6,7 +6,7 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 22:09:13 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/02 19:06:12 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/19 16:33:23 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static void	run_sort(t_ps *ps)
 {
 	if (ps->a.size <= 1 || is_sorted(&ps->a))
 		return ;
-	if (ps->cfg.strategy == STRAT_SIMPLE)
+	if (ps->cfg.strategy == STRAT_SIMPLE || ps->a.size <= 5)
 		sort_simple(ps);
 	else if (ps->cfg.strategy == STRAT_MEDIUM)
 		sort_medium(ps);

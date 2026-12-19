@@ -6,11 +6,30 @@
 /*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 16:51:19 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/15 10:07:14 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/19 16:35:42 by lilyass          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static void	sort_3(t_ps *ps)
+{
+	int	top;
+	int	mid;
+	int	bott;
+
+	top = ps->a.top->value;
+	mid = ps->a.top->next->value;
+	bott = ps->a.bottom->value;
+	if (top > mid && top > bott)
+		ra(ps);
+	else if (mid > top && mid > bott)
+		rra(ps);
+	top = ps->a.top->value;
+	mid = ps->a.top->next->value;
+	if (top > mid)
+		sa(ps);
+}
 
 static int	find_min_pos(t_stack *a)
 {
@@ -62,13 +81,15 @@ void	sort_simple(t_ps *ps)
 		sa(ps);
 		return ;
 	}
-	while (ps->a.size > 0)
+	while (ps->a.size > 3)
 	{
 		bring_min_to_top(ps);
 		if (is_sorted(&ps->a))
 			break ;
 		pb(ps);
 	}
+	if (!is_sorted(&ps->a))
+		sort_3(ps);
 	while (ps->b.size > 0)
 		pa(ps);
 }
