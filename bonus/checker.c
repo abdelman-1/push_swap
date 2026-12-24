@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:29:00 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 17:50:33 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/24 23:15:43 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,12 @@ int	main(int argc, char *argv[])
 	t_ps		ps;
 
 	if (argc < 2)
-		return (1);
+		return (0);
 	ft_bzero(&ps, sizeof(t_ps));
 	if (!parse_args(argc, argv, &ps.a) || !get_ops(&ps.ops)
 		|| !run_ops(&ps))
 	{
+		free_stack(&ps.b);
 		free_stack(&ps.a);
 		free_rules(&ps.ops);
 		ft_putstr_fd("Error\n", 2);

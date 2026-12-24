@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_ops.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 21:28:09 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/15 17:52:10 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/24 23:11:08 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,9 @@ int	get_ops(t_ops *ops)
 	line = get_next_line(0, &error);
 	while (line)
 	{
-		if (error == 1)
-			return (0);
-		if (!append_char_node(ops, line))
-			return (0);
+		if (error || !append_char_node(ops, line))
+			free(line);
 		line = get_next_line(0, &error);
 	}
-	return (1);
+	return (!error);
 }

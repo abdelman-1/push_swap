@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:32:25 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/15 10:07:25 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/24 18:43:57 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,11 +93,6 @@ static void	pull_max_to_a(t_ps *ps)
 
 void	sort_medium(t_ps *ps)
 {
-	if (ps->a.size == 2)
-	{
-		sa(ps);
-		return ;
-	}
 	push_chunks_to_b(ps);
 	pull_max_to_a(ps);
 }

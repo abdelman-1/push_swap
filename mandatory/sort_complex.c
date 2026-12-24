@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 20:06:38 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/15 10:07:39 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/24 18:24:44 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,6 @@ void	sort_complex(t_ps *ps)
 	int	i;
 	int	n;
 
-	if (ps->a.size == 2)
-	{
-		sa(ps);
-		return ;
-	}
 	i = 0;
 	n = ps->a.size - 1;
 	while (n)
