@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_ops_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 20:13:46 by lilyass           #+#    #+#             */
-/*   Updated: 2026/12/26 21:04:09 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/26 22:45:26 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,5 +43,5 @@ int	parse_rule(char *line)
 		return (1);
 	else if (!parse_rule_1(line))
 		return (0);
-    return (1);
+	return (1);
 }

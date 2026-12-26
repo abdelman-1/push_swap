@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lilyass <lilyass@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: abdelman <abdelman@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:12:31 by abdelman          #+#    #+#             */
-/*   Updated: 2026/12/26 15:56:21 by lilyass          ###   ########.fr       */
+/*   Updated: 2026/12/26 22:40:40 by abdelman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ char	*get_next_line(int fd, int *error)
 	int			i;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
+		return (ft_free(&ptr));
 	if (!read_fd(&ptr, fd, &tmp, error))
 		return (ft_free(&ptr));
 	if (!ptr || !*ptr)
